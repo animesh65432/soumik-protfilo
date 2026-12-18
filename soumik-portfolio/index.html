@@ -2,19 +2,27 @@
 <html lang="en" data-mode="dark">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="assets/photo.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soumik · Product Designer</title>
 <meta name="claude:search" content="A bold personal portfolio homepage for a product designer: a red pixel-grid hero with a cut-out portrait and intro animation, a currently section, a filterable grid of selected work cards that open case studies, and an interactive 3D isometric journey model. Portfolio website, designer homepage, personal site.">
 <meta name="description" content="Soumik — product designer. Selected work, journey and contact.">
 <meta name="theme-color" content="#161616">
 <script>
-/* Decide before first paint: theme, and whether the opening plays (once per session, never with reduced motion). */
+/* Decide before first paint: theme, and whether the opening plays.
+   The opening plays on any visit (fresh load, reload, or back from a case study) at most 2 times per browser session; after that the page opens straight on the hero. Never with reduced motion. */
 (function(){
-  var d=document.documentElement, s=null, seen=false;
-  try{ s=localStorage.getItem('mode'); seen=sessionStorage.getItem('intro-seen')==='1'; }catch(e){}
+  var d=document.documentElement, s=null, plays=0;
+  try{ s=localStorage.getItem('mode'); plays=parseInt(sessionStorage.getItem('intro-plays')||'0',10)||0; }catch(e){}
   if(s==='light'||s==='dark') d.setAttribute('data-mode',s);
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!seen&&!rm&&!location.hash){ d.classList.add('intro'); setTimeout(function(){ d.classList.remove('intro'); },6000); }
+  if(!rm&&plays<2){
+    try{ sessionStorage.setItem('intro-plays',String(plays+1)); }catch(e){}
+    if(location.hash){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+    try{ history.scrollRestoration='manual'; }catch(e){}
+    window.scrollTo(0,0);
+    d.classList.add('intro'); setTimeout(function(){ d.classList.remove('intro'); },6000);
+  }
 })();
 </script>
 <style>
@@ -458,7 +466,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script>
 {
 /* ---------- links you still need to fill in ---------- */
-const LINKS = { linkedin: 'https://www.linkedin.com/in/soumik-n-b7bb47221/', behance: '', resume: '' };
+const LINKS = { linkedin: 'https://www.linkedin.com/in/soumik-n-b7bb47221/', behance: '', resume: 'https://drive.google.com/file/d/1Z_haPXdiRGdfCa4BBaXD2bwOxx9UHIto/view?usp=sharing' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1109,6 +1117,29 @@ function init(){
 }
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+</script>
+<script id="img-warm">
+/* Images load ahead of the scroll: once the page has loaded, every lazy image is fetched in the background
+   (3 at a time), so nothing pops in late. Videos start buffering when they are about 1.5 screens away. */
+(function(){
+  function warm(){
+    var list=[].slice.call(document.querySelectorAll('img[loading="lazy"]')),i=0,busy=0;
+    function next(){
+      while(busy<3&&i<list.length){
+        var im=list[i++]; if(im.complete&&im.naturalWidth)continue;
+        busy++; im.loading='eager';
+        var done=function(){busy--;next();};
+        im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true});
+      }
+    }
+    next();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target;if(v.preload!=='auto'){v.preload='auto';try{v.load();}catch(_){}}io.unobserve(v);}});},{rootMargin:'150% 0px'});
+      document.querySelectorAll('video[preload="metadata"],video[preload="none"]').forEach(function(v){if(v.paused&&!v.currentTime)io.observe(v);});
+    }
+  }
+  if(document.readyState==='complete')setTimeout(warm,200); else addEventListener('load',function(){setTimeout(warm,200);});
+})();
 </script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="img/cover-sq.webp" media="(max-width:640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/cover.webp" media="(min-width:641px)" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sconto Brand Discovery — Case study · Soumik.N</title>
 <meta name="description" content="How Sconto put 500+ partner brands and three kinds of student deal (swag cards, hyperlocal deals and exclusive coupons) behind one Brands tab, as an MVP on a tight deadline.">
@@ -195,8 +197,8 @@ b,strong{font-weight:700;color:var(--t1)}
 .vslot p{font:700 26px/1.2 var(--cav);color:var(--t3)}
 .vslot span{display:block;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--t4);margin-top:10px}
 
-/* three deal pages, read across: the same three things pinned on each */
-.across{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+/* three deal pages, read across */
+.across{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
 .across .ph{position:relative}
 .across .ph img{width:100%}
 .legend{align-self:center;list-style:none;padding:0}
@@ -217,7 +219,7 @@ b,strong{font-weight:700;color:var(--t1)}
 
 /* video chapters: the film on the left, the notes on the right, every note a timestamp you can jump to */
 .vgrid{display:grid;grid-template-columns:440px minmax(0,1fr);gap:56px;align-items:start}
-.film{position:sticky;top:96px;background:#FFC905;aspect-ratio:1080/1350;overflow:hidden}
+.film{position:relative;background:#FFC905;aspect-ratio:1080/1350;overflow:hidden}
 .film video{width:100%;height:100%;object-fit:cover}
 .film .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.12)}
 .film .bar i{display:block;height:100%;width:0;background:#141414}
@@ -234,7 +236,50 @@ b,strong{font-weight:700;color:var(--t1)}
 .aside{margin-top:28px;padding-left:18px;border-left:2px solid var(--gold)}
 .aside .hand{font-size:24px}
 .aside .p{font-size:15.5px;line-height:24px;margin-top:6px}
-@media (max-width:900px){.vgrid{grid-template-columns:1fr;gap:32px}.film{position:relative;top:0;max-width:440px;margin-inline:auto;width:100%}}
+@media (max-width:900px){.vgrid{grid-template-columns:1fr;gap:32px}.filmcol{position:relative;top:0;max-width:440px;margin-inline:auto;width:100%}}
+:root{--vp-accent:var(--y)}
+/* ============ VIDEO PLAYER (after dsnikhil.com) ============
+   the video itself is the play / pause button; a small pill sits bottom-left, always shown while paused,
+   shown on hover while playing. A thin timeline runs under the frame, grows on hover, shows the time under the cursor. */
+.vp{position:relative;width:min(440px,100%);margin-inline:auto}
+.vp>video{display:block;width:100%!important;margin:0!important}
+.vp-hit{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:12px;margin:0;background:none;border:0;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vp-hit:focus-visible{outline:none}
+.vp-pill{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .2s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.4,0,.2,1)}
+.vp-pill svg{display:block;width:12px;height:12px}
+.vp-hit:active .vp-pill{transform:scale(.92)}
+.vp-hit:focus-visible .vp-pill{box-shadow:0 0 0 2px var(--vp-accent)}
+@media (hover:hover){
+  .vp.is-playing .vp-pill{opacity:0}
+  .vp.is-playing:hover .vp-pill,.vp.is-playing .vp-hit:focus-visible .vp-pill{opacity:1}
+}
+.vp-ctl{margin-top:12px}
+.vp-rail{position:relative;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.vp-track{position:relative;width:100%;height:2px;background:rgba(227,227,227,.16);transition:height .15s cubic-bezier(.4,0,.2,1)}
+.vp-fill{position:absolute;inset:0;background:var(--vp-accent);transform-origin:left center;transform:scaleX(0)}
+.vp-knob{position:absolute;top:50%;left:0;width:10px;height:10px;border-radius:999px;background:var(--vp-accent);transform:translate(-50%,-50%);opacity:0;transition:opacity .15s}
+.vp-tip{position:absolute;bottom:100%;left:0;margin-bottom:6px;transform:translateX(-50%);padding:4px 8px;background:#3e3e3e;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 11px/14px var(--sans);color:#e3e3e3;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.vp-tip i{font-style:normal;font-weight:500;color:#8e8e93;margin-left:6px}
+.vp-rail:hover .vp-track,.vp-rail:focus-visible .vp-track,.vp-rail.is-scrub .vp-track{height:4px}
+.vp-rail:hover .vp-knob,.vp-rail:focus-visible .vp-knob,.vp-rail.is-scrub .vp-knob{opacity:1}
+.vp-rail:hover .vp-tip,.vp-rail.is-scrub .vp-tip{opacity:1}
+.vp-rail:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--vp-accent) 50%,transparent)}
+.vp-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+.vp-restart{width:28px;height:28px;margin:0 0 0 -6px;padding:0;display:grid;place-items:center;border:0;border-radius:999px;background:none;color:#8e8e93;cursor:pointer;transition:color .2s,background-color .2s}
+.vp-restart:hover{color:#e3e3e3;background:rgba(227,227,227,.06)}
+.vp-restart:focus-visible{outline:2px solid var(--vp-accent);outline-offset:1px}
+.vp-restart svg{display:block;width:12px;height:12px}
+.vp-time{font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:#8e8e93}
+@media (prefers-reduced-motion:reduce){.vp-pill,.vp-track,.vp-knob,.vp-tip{transition:none}}
+:root{--vp-accent:var(--y)}
+.film .vp{width:100%;height:100%}
+.film .vp>video{height:100%!important;object-fit:cover}
+.vp-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid rgba(20,20,20,.18);border-top-color:#141414;animation:vpspin .8s linear infinite;opacity:0;transition:opacity .2s;pointer-events:none}
+.vp.is-wait .vp-load{opacity:1}
+@keyframes vpspin{to{transform:rotate(360deg)}}
+.filmcol{position:sticky;top:96px}
+.filmcol .vp-ctl{margin-top:10px}
+
 
 /* coupon: one phone, numbered pins */
 .entry{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:center}
@@ -416,7 +461,7 @@ b,strong{font-weight:700;color:var(--t1)}
           <img src="img/ph-home.webp" width="858" height="1760" alt="" style="left:1.3cqw;top:1.4cqw;width:14cqw">
         </div>
         <div class="frame" style="left:33.4cqw;top:11cqw;width:16.6cqw;height:35.4cqw"><span class="ft">02 · Brand section</span>
-          <div class="ph-ph" id="bs-ph" style="left:1.3cqw;top:1.4cqw;width:14cqw;height:28.7cqw">brand section<br>screen</div>
+          <img id="bs-img" src="img/ph-brands.webp" width="858" height="1760" alt="" style="left:1.3cqw;top:1.4cqw;width:14cqw">
         </div>
         <div class="frame" style="left:56.4cqw;top:11cqw;width:40cqw;height:35.4cqw"><span class="ft">03 · Deal page · one shell, three middles</span>
           <img src="img/ph-swag.webp" width="858" height="1760" alt="" style="left:1.8cqw;top:3cqw;width:11.6cqw">
@@ -440,9 +485,9 @@ b,strong{font-weight:700;color:var(--t1)}
         <span class="pinb" style="left:16.3cqw;top:39cqw">1</span>
 
         <div class="note n-y" style="left:8.4cqw;top:50.2cqw;width:15.4cqw;transform:rotate(-2deg)">Brands lives in the tab bar. One tap from anywhere.<small>Entry</small></div>
-        <div class="note n-p" style="left:33cqw;top:50.6cqw;width:16cqw;transform:rotate(1.4deg)">Nearby on: same list, only what’s around you.<small>Hyperlocal</small></div>
+        <div class="note n-p" style="left:33cqw;top:50.6cqw;width:16cqw;transform:rotate(1.4deg)">Nearby deals sit in the same list. Kolkata for now.<small>Hyperlocal</small></div>
         <div class="note n-b" style="left:58cqw;top:50.4cqw;width:16.4cqw;transform:rotate(-1deg)">Header, deal, one button. Learn the page once.<small>Deal page</small></div>
-        <div class="note n-g" style="left:77.4cqw;top:51cqw;width:15.6cqw;transform:rotate(2deg)">MVP: no search yet. Watch what students look for first.<small>Later</small></div>
+        <div class="note n-g" style="left:77.4cqw;top:51cqw;width:15.6cqw;transform:rotate(2deg)">MVP: one city. Watch what students search for first.<small>Later</small></div>
 
         <div class="bcur" style="left:72.8cqw;top:44.8cqw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l15 7-6.5 1.8L10.2 19z" fill="#7C4DFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Soumik</span></div>
         <div class="b-zoom" aria-hidden="true"><span>−</span><span>64%</span><span>+</span></div>
@@ -455,10 +500,70 @@ b,strong{font-weight:700;color:var(--t1)}
 <hr class="rule">
 
 <!-- full video journey -->
-<section class="chapter col">
-  <p class="count line">The whole journey</p>
-  <h2 class="h2 mt-6">Home to deal, in one take</h2>
-  <div class="vslot mt-8" id="journey"><div><p>full journey video goes here</p><span>coming soon</span></div></div>
+<section class="chapter" id="journey">
+  <div class="col">
+    <p class="count line">The whole journey</p>
+    <h2 class="h2 mt-6">Home to deal, in one take</h2>
+    <p class="lead mt-6">From the home screen to a copied coupon in twenty seconds. Tap any step to jump to it.</p>
+  </div>
+  <div class="mid mt-10">
+    <div class="vgrid" data-film>
+      <div class="filmcol"><div class="film" data-vp-frame><div class="vp"><video src="video/journey-v3.mp4" poster="img/journey-poster.webp" muted loop playsinline preload="metadata" aria-label="Video: the full Brands journey in Sconto, from the home screen through the Brands tab, a loading motion, Discover Brands, Food and Beverages and All deals, to copying a Foxtale coupon code"></video></div></div></div>
+      <div>
+        <ol class="ts">
+          <li data-t="0"><button type="button"><span class="t">0:00</span><span class="d"><b>Start at home</b>A quick scroll through home. Brands sits in the tab bar the whole time.</span></button></li>
+          <li data-t="2.2"><button type="button"><span class="t">0:02</span><span class="d"><b>Tap Brands</b>One tap from anywhere in the app.</span></button></li>
+          <li data-t="2.9"><button type="button"><span class="t">0:03</span><span class="d"><b>A loader worth watching</b>Loading motion 03 plays while the deals come in.</span></button></li>
+          <li data-t="6.5"><button type="button"><span class="t">0:07</span><span class="d"><b>Discover Brands</b>Picks for you, categories, and what other students just saved.</span></button></li>
+          <li data-t="8.8"><button type="button"><span class="t">0:09</span><span class="d"><b>Food &amp; Beverages</b>KFC, WOW! Momo, Chowman. Each row shows the rating, the deal and how many more there are.</span></button></li>
+          <li data-t="11.1"><button type="button"><span class="t">0:11</span><span class="d"><b>All deals</b>Every brand in one list: GIVA, BookMyShow, Myntra, Foxtale, Uber.</span></button></li>
+          <li data-t="14.3"><button type="button"><span class="t">0:14</span><span class="d"><b>Open Foxtale</b>An exclusive coupon: flat 25% off, with the code hidden until you need it.</span></button></li>
+          <li data-t="16.2"><button type="button"><span class="t">0:16</span><span class="d"><b>Code copied</b>One tap copies the code, ready to paste on the brand’s site.</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- loading motions: they only play when pressed -->
+<style>
+.lm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.lm3 figure{margin:0}
+.lmf{position:relative;aspect-ratio:9/16;background:#FDF3CF;overflow:hidden}
+.lmf .vp{width:100%;height:100%}
+.lmf video{display:block;width:100%;height:100%;object-fit:cover}
+.lmf .vp:not(.is-playing) .vp-hit{align-items:center;justify-content:center}
+.lmf .vp:not(.is-playing) .vp-pill{width:64px;height:64px;background:rgba(20,20,20,.72)}
+.lmf .vp:not(.is-playing) .vp-pill svg{width:20px;height:20px;margin-left:3px}
+.lm3 figcaption{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-top:18px}
+.lm3 figcaption b{color:var(--y);font-weight:600}
+.lm3 figcaption span{display:block;margin-top:8px;font:500 15px/22px var(--sans);letter-spacing:0;text-transform:none;color:var(--t3)}
+@media (max-width:760px){.lm3{grid-template-columns:1fr;max-width:320px;margin-inline:auto;gap:40px}}
+</style>
+<section class="chapter" id="loading">
+  <div class="col">
+    <p class="count line">Loading motion</p>
+    <h2 class="h2 mt-6">Something to watch while deals load</h2>
+    <p class="lead mt-6">Brand pages pull in a lot of offers at once. Instead of a spinner, they open with a short drawn loop. Here are all three. Press play on any of them.</p>
+  </div>
+  <div class="mid mt-10">
+    <div class="lm3">
+      <figure>
+        <div class="lmf" data-vp-frame><div class="vp"><video data-manual src="video/loading-1s.mp4" poster="img/loading-1.webp" muted loop playsinline preload="metadata" aria-label="Loading motion 01: a burger stacks itself layer by layer"></video></div></div>
+        <figcaption><b>01</b> · Burger<span>The burger builds itself, one layer at a time.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="lmf" data-vp-frame><div class="vp"><video data-manual src="video/loading-2s.mp4" poster="img/loading-2.webp" muted loop playsinline preload="metadata" aria-label="Loading motion 02: a girl pours sauce over a hot dog as it comes together"></video></div></div>
+        <figcaption><b>02</b> · Hot dog<span>A hot dog comes together while the sauce goes on.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="lmf" data-vp-frame><div class="vp"><video data-manual src="video/loading-3s.mp4" poster="img/loading-3.webp" muted loop playsinline preload="metadata" aria-label="Loading motion 03: headphones and an aloe vera pot, ending on the line Not your usual glow-up"></video></div></div>
+        <figcaption><b>03</b> · Glow-up<span>The one in the journey above.</span></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <hr class="rule">
@@ -473,16 +578,11 @@ b,strong{font-weight:700;color:var(--t1)}
   <div class="mid mt-8">
     <figure class="mcard">
       <div class="across" id="across">
-        <ol class="legend" aria-label="What every deal page shares">
-          <li><span class="dot3 d1">1</span><span>who it is<small>logo, name, what’s live</small></span></li>
-          <li><span class="dot3 d2">2</span><span>the deal<small>the only part that changes</small></span></li>
-          <li><span class="dot3 d3">3</span><span>one button<small>says what happens next</small></span></li>
-        </ol>
-        <div class="dl"><div class="ph"><img src="img/ph-swag.webp" width="858" height="1760" alt="Samsung brand page with a swag card: a black #SWAG card, card values of ₹1000, ₹2000 and ₹3000 or a custom amount, what you pay, and a Buy for ₹940 button"><span class="dot3 d1" style="left:94%;top:11.6%">1</span><span class="dot3 d2" style="left:94%;top:30%">2</span><span class="dot3 d3" style="left:94%;top:92.4%">3</span></div>
+        <div class="dl"><div class="ph"><img src="img/ph-swag.webp" width="858" height="1760" alt="Samsung brand page with a swag card: a black #SWAG card, card values of ₹1000, ₹2000 and ₹3000 or a custom amount, what you pay, and a Buy for ₹940 button"></div>
           <p class="lbl"><b>01</b> · Swag card</p><p class="why"><b>A purchase.</b> Pick a value, see the saving under it, and the button tells you the price.</p></div>
-        <div class="dl"><div class="ph"><img src="img/ph-hyper.webp" width="858" height="1760" alt="Travelistan restaurant page: opens till 11 PM, 3 km walking, directions, call, menu and save, a 10% off nearby deal, and a Pay Bill and Save 10% button"><span class="dot3 d1" style="left:72%;top:21%">1</span><span class="dot3 d2" style="left:94%;top:72%">2</span><span class="dot3 d3" style="left:94%;top:92.4%">3</span></div>
+        <div class="dl"><div class="ph"><img src="img/ph-hyper.webp" width="858" height="1760" alt="Travelistan restaurant page: opens till 11 PM, 3 km walking, directions, call, menu and save, a 10% off nearby deal, and a Pay Bill and Save 10% button"></div>
           <p class="lbl"><b>02</b> · Hyperlocal</p><p class="why"><b>A bill.</b> Eat first, then pay in Sconto. The 10% comes off before you pay.</p></div>
-        <div class="dl"><div class="ph"><img src="img/ph-coupon.webp" width="858" height="1760" alt="Foxtale coupon page: two live offers, a Flat 25% off exclusive coupon with a hidden code, how to redeem, redirect to website, and a Copy Coupon Code button"><span class="dot3 d1" style="left:94%;top:11.6%">1</span><span class="dot3 d2" style="left:94%;top:40%">2</span><span class="dot3 d3" style="left:94%;top:92.8%">3</span></div>
+        <div class="dl"><div class="ph"><img src="img/ph-coupon.webp" width="858" height="1760" alt="Foxtale coupon page: two live offers, a Flat 25% off exclusive coupon with a hidden code, how to redeem, redirect to website, and a Copy Coupon Code button"></div>
           <p class="lbl"><b>03</b> · Exclusive</p><p class="why"><b>A code.</b> Copy it, and we take you to the brand’s site to use it.</p></div>
       </div>
     </figure>
@@ -503,15 +603,16 @@ b,strong{font-weight:700;color:var(--t1)}
   </div>
   <div class="mid mt-10">
     <div class="vgrid" data-film>
-      <div class="film"><video src="video/swag.mp4" muted loop playsinline preload="metadata" aria-label="Video: buying a GIVA swag card in Sconto, from the Lifestyle brand list to Code Copied"></video><span class="bar"><i></i></span></div>
+      <div class="filmcol"><div class="film" data-vp-frame><div class="vp"><video src="video/swag.mp4" poster="img/swag-poster.webp" muted loop playsinline preload="metadata" aria-label="Video: buying a GIVA swag card in Sconto, from the Lifestyle brand list to Code Copied"></video></div></div></div>
       <div>
         <ol class="ts">
-          <li data-t="0"><button type="button"><span class="t">0:00</span><span class="d"><b>Find the brand</b>Lifestyle brands, one swipe down to GIVA.</span></button></li>
-          <li data-t="4.5"><button type="button"><span class="t">0:04</span><span class="d"><b>The card is the hero</b>Values sit right under it, each with its saving already worked out.</span></button></li>
-          <li data-t="6.3"><button type="button"><span class="t">0:06</span><span class="d"><b>Tap ₹1000</b>The amount, the totals and the button all change at once.</span></button></li>
-          <li data-t="7.6"><button type="button"><span class="t">0:07</span><span class="d"><b>Buy for ₹940</b>The price lives on the button, so there’s no checkout surprise.</span></button></li>
-          <li data-t="9"><button type="button"><span class="t">0:09</span><span class="d"><b>One more look</b>A confirm sheet, because it’s money. The same numbers, one tap to pay.</span></button></li>
-          <li data-t="12.8"><button type="button"><span class="t">0:12</span><span class="d"><b>Code copied</b>The card is yours, and the code is one tap away.</span></button></li>
+          <li data-t="0"><button type="button"><span class="t">0:00</span><span class="d"><b>Find the brand</b>Lifestyle brands. A couple of swipes down to GIVA.</span></button></li>
+          <li data-t="4.9"><button type="button"><span class="t">0:05</span><span class="d"><b>The card is the hero</b>Values sit right under it, each with its saving already worked out.</span></button></li>
+          <li data-t="5.8"><button type="button"><span class="t">0:06</span><span class="d"><b>Tap ₹1000</b>The amount, the totals and the button all change at once.</span></button></li>
+          <li data-t="7.2"><button type="button"><span class="t">0:07</span><span class="d"><b>Buy for ₹940</b>The price lives on the button, so there’s no checkout surprise.</span></button></li>
+          <li data-t="7.8"><button type="button"><span class="t">0:08</span><span class="d"><b>One more look</b>A confirm sheet, because it’s money. Same numbers, saving called out, one tap to pay.</span></button></li>
+          <li data-t="11.3"><button type="button"><span class="t">0:11</span><span class="d"><b>Unlocked</b>The card, the expiry date and the code, all on one screen.</span></button></li>
+          <li data-t="13.6"><button type="button"><span class="t">0:14</span><span class="d"><b>Code copied</b>One tap, and it’s ready to paste at checkout.</span></button></li>
         </ol>
         <div class="aside">
           <p class="hand">Why a sheet, not a new screen?</p>
@@ -533,14 +634,16 @@ b,strong{font-weight:700;color:var(--t1)}
   </div>
   <div class="mid mt-10">
     <div class="vgrid" data-film>
-      <div class="film"><video src="video/hyperlocal.mp4" muted loop playsinline preload="metadata" aria-label="Video: turning on Nearby in Sconto, picking a Kolkata café and paying the bill with 10% off"></video><span class="bar"><i></i></span></div>
+      <div class="filmcol"><div class="film" data-vp-frame><div class="vp"><video src="video/hyperlocal.mp4" poster="img/hyperlocal-poster.webp" muted loop playsinline preload="metadata" aria-label="Video: turning on Nearby in Sconto, picking a Kolkata café and paying the bill with 10% off"></video></div></div></div>
       <div>
         <ol class="ts" id="hl-ts">
-          <li data-t="0"><button type="button"><span class="t">0:00</span><span class="d"><b>Nearby, on</b>One toggle turns the brand list into what’s around you.</span></button></li>
-          <li data-t="3"><button type="button"><span class="t">0:03</span><span class="d"><b>Cafés close by</b>Distance and the deal on every card, so you can pick without opening each one.</span></button></li>
-          <li data-t="7"><button type="button"><span class="t">0:07</span><span class="d"><b>The place</b>Open till when, how far a walk, directions and the menu, before the deal.</span></button></li>
-          <li data-t="11"><button type="button"><span class="t">0:11</span><span class="d"><b>Pay Bill &amp; Save 10%</b>Type the bill. The discount comes off right there, no code to show the cashier.</span></button></li>
-          <li data-t="20"><button type="button"><span class="t">0:20</span><span class="d"><b>Paid</b>A small celebration. It’s the one moment someone saves real money in front of their friends.</span></button></li>
+          <li data-t="0"><button type="button"><span class="t">0:00</span><span class="d"><b>All deals</b>Every brand, every kind of deal, in one list.</span></button></li>
+          <li data-t="2.2"><button type="button"><span class="t">0:02</span><span class="d"><b>Nearby, on</b>One toggle. The location switches to Golf Green and the list narrows to what’s around you.</span></button></li>
+          <li data-t="3.8"><button type="button"><span class="t">0:04</span><span class="d"><b>Cafés close by</b>Tramline Café, Cha Adda, Travelistan. Distance and the deal on every card, so you can pick without opening each one.</span></button></li>
+          <li data-t="6.2"><button type="button"><span class="t">0:06</span><span class="d"><b>The place</b>Open till when, how far a walk, directions and the menu, before the deal.</span></button></li>
+          <li data-t="8"><button type="button"><span class="t">0:08</span><span class="d"><b>Type the bill</b>₹2500, straight off the bill. The 10% is right under the field.</span></button></li>
+          <li data-t="12"><button type="button"><span class="t">0:12</span><span class="d"><b>See the saving first</b>Total ₹2500, discount ₹250, you pay ₹2250. No code to show the cashier.</span></button></li>
+          <li data-t="15.4"><button type="button"><span class="t">0:15</span><span class="d"><b>Paid</b>A small celebration. It’s the one moment someone saves real money in front of their friends.</span></button></li>
         </ol>
         <div class="aside">
           <p class="hand">Why a toggle, not a new tab?</p>
@@ -632,6 +735,98 @@ b,strong{font-weight:700;color:var(--t1)}
   <div class="bot"><span>© 2026 Soumik.N</span><span class="m">Sconto · Brands</span></div>
 </footer>
 <script>
+/* ============ VIDEO PLAYER ============ every .vp > video gets the play / pause pill and a timeline under its frame */
+window.vp = (() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = s => { s = Math.max(0, Math.floor(isFinite(s) ? s : 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const ICON = {
+    play: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2H5v8H3.5zM7 2h1.5v8H7z" fill="currentColor"/></svg>',
+    restart: '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6a4 4 0 1 1 1.2 2.85" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M1.4 3.2v2.4h2.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const state = new Map();
+  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+
+  function make(box){
+    const v = box.querySelector('video'); if (!v || state.has(v)) return;
+    v.removeAttribute('controls'); v.setAttribute('tabindex', '-1');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'vp-hit'; btn.setAttribute('aria-label', 'Play video');
+    btn.innerHTML = '<span class="vp-pill">' + ICON.play + '</span>';
+    box.appendChild(btn);
+    const ld = document.createElement('span'); ld.className = 'vp-load'; ld.setAttribute('aria-hidden','true'); box.appendChild(ld);
+    box.classList.add('is-wait');
+    ['waiting','loadstart','stalled'].forEach(e => v.addEventListener(e, () => { if (!v.paused || e==='loadstart') box.classList.add('is-wait'); }));
+    ['canplay','playing','pause','loadeddata'].forEach(e => v.addEventListener(e, () => box.classList.remove('is-wait')));
+    const pill = btn.firstChild;
+
+    const ctl = document.createElement('div'); ctl.className = 'vp-ctl';
+    ctl.innerHTML = '<div class="vp-rail" role="slider" tabindex="0" aria-label="Seek through the video" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">'
+      + '<div class="vp-tip"><b>0:00</b></div><div class="vp-track"><div class="vp-fill"></div><div class="vp-knob"></div></div></div>'
+      + '<div class="vp-row"><button type="button" class="vp-restart" aria-label="Restart video">' + ICON.restart + '</button><span class="vp-time">0:00 / 0:00</span></div>';
+    (box.closest('[data-vp-frame]') || box).after(ctl);
+    const rail = ctl.querySelector('.vp-rail'), fill = ctl.querySelector('.vp-fill'), knob = ctl.querySelector('.vp-knob');
+    const tip = ctl.querySelector('.vp-tip'), tipT = tip.firstChild, time = ctl.querySelector('.vp-time');
+
+    const s = { v, userPaused: false, inView: false, raf: 0 };
+    state.set(v, s);
+    const dur = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 0);
+    const paint = t => {
+      const d = dur(), p = d ? Math.min(1, Math.max(0, t / d)) : 0;
+      fill.style.transform = 'scaleX(' + p + ')'; knob.style.left = (p * 100) + '%';
+      time.textContent = fmt(t) + ' / ' + fmt(d);
+      rail.setAttribute('aria-valuemax', String(Math.round(d)));
+      rail.setAttribute('aria-valuenow', String(Math.round(t)));
+      rail.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+    };
+    const tick = () => { paint(v.currentTime); s.raf = v.paused ? 0 : requestAnimationFrame(tick); };
+    ['loadedmetadata', 'durationchange', 'seeked', 'timeupdate'].forEach(e => v.addEventListener(e, () => { if (!s.raf) paint(v.currentTime); }));
+    v.addEventListener('play', () => { box.classList.add('is-playing'); btn.setAttribute('aria-label', 'Pause video'); pill.innerHTML = ICON.pause; if (!s.raf) s.raf = requestAnimationFrame(tick); });
+    v.addEventListener('pause', () => { box.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play video'); pill.innerHTML = ICON.play; cancelAnimationFrame(s.raf); s.raf = 0; paint(v.currentTime); });
+    paint(0);
+
+    btn.addEventListener('click', () => { s.started = true; if (v.paused){ s.userPaused = false; play(v); } else { s.userPaused = true; v.pause(); } });
+    ctl.querySelector('.vp-restart').addEventListener('click', () => { s.started = true; v.currentTime = 0; s.userPaused = false; play(v); paint(0); });
+
+    /* timeline: hover shows the time under the cursor, press or drag to seek */
+    const at = x => { const r = rail.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+    const showTip = x => { const r = rail.getBoundingClientRect(), p = at(x), w = tip.offsetWidth / 2;
+      tip.style.left = Math.min(r.width - w, Math.max(w, p * r.width)) + 'px'; tipT.textContent = fmt(p * dur()); };
+    let scrub = false, resume = false;
+    const seek = x => { const d = dur(); if (!d) return; v.currentTime = at(x) * d; paint(v.currentTime); };
+    rail.addEventListener('pointermove', e => { showTip(e.clientX); if (scrub) seek(e.clientX); });
+    rail.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      scrub = true; resume = !v.paused; rail.classList.add('is-scrub'); rail.setPointerCapture(e.pointerId);
+      v.pause(); showTip(e.clientX); seek(e.clientX); e.preventDefault();
+    });
+    const end = () => { if (!scrub) return; scrub = false; rail.classList.remove('is-scrub'); if (resume){ s.userPaused = false; play(v); } };
+    rail.addEventListener('pointerup', end); rail.addEventListener('pointercancel', end);
+    rail.addEventListener('keydown', e => {
+      const d = dur(); if (!d) return;
+      const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+      if (step) v.currentTime = Math.min(d, Math.max(0, v.currentTime + step));
+      else if (e.key === 'Home') v.currentTime = 0;
+      else if (e.key === 'End') v.currentTime = Math.max(0, d - .05);
+      else if (e.key === ' ' || e.key === 'Enter') btn.click();
+      else return;
+      e.preventDefault(); paint(v.currentTime);
+    });
+  }
+
+  /* plays while on screen (unless the visitor paused it, or asked for less motion) */
+  function sync(v){
+    const s = state.get(v); if (!s) return;
+    const show = s.inView && v.offsetParent !== null;
+    if (show && !s.userPaused && !reduce && (!v.hasAttribute('data-manual') || s.started)) play(v); else if (!show) v.pause();
+  }
+  document.querySelectorAll('.vp').forEach(make);
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { const s = state.get(e.target); if (s){ s.inView = e.isIntersecting; sync(e.target); } }), { threshold: .25 });
+    state.forEach((s, v) => io.observe(v));
+  }
+  return { sync };
+})();
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -651,31 +846,136 @@ b,strong{font-weight:700;color:var(--t1)}
     tick();
   }
 
-  /* films: play while on screen, light up the note for the moment that's playing, jump when a note is clicked */
+  /* notes beside each film: light up the moment that's playing, click to jump there */
   document.querySelectorAll('[data-film]').forEach(g => {
-    const v = g.querySelector('video'), bar = g.querySelector('.bar i');
-    const items = [...g.querySelectorAll('.ts li')];
-    const marks = items.map(li => parseFloat(li.dataset.t));
-    if (!v) return;
-    v.addEventListener('error', () => {
-      const w = document.createElement('div'); w.className = 'wait'; w.textContent = 'video on its way';
-      g.querySelector('.film').appendChild(w);
-    }, true);
-    if ('IntersectionObserver' in window){
-      new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !reduce) v.play().catch(()=>{}); else v.pause();
-      }), { threshold: .45 }).observe(v);
-    }
+    const v = g.querySelector('video'); if (!v) return;
+    const items = [...g.querySelectorAll('.ts li')], marks = items.map(li => parseFloat(li.dataset.t));
     v.addEventListener('timeupdate', () => {
-      if (bar && v.duration) bar.style.width = (100 * v.currentTime / v.duration) + '%';
       let k = 0; marks.forEach((m, i) => { if (v.currentTime >= m - .05) k = i; });
       items.forEach((li, i) => li.classList.toggle('on', i === k));
     });
     items.forEach(li => li.querySelector('button').addEventListener('click', () => {
-      v.currentTime = parseFloat(li.dataset.t); v.play().catch(()=>{});
+      v.currentTime = parseFloat(li.dataset.t); const p = v.play(); if (p && p.catch) p.catch(()=>{});
     }));
   });
 }
+</script>
+<!-- Tap any image to view it full width -->
+<style id="zv-css">
+img.zv-able{cursor:zoom-in}
+.zv{position:fixed;inset:0;z-index:2147483000;background:rgba(8,8,8,.97);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;overscroll-behavior:contain}
+.zv.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.zv-stage{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.zv-stage img{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;transform:scale(.97);transition:transform .3s cubic-bezier(.16,1,.3,1);user-select:none;-webkit-user-drag:none}
+.zv.on .zv-stage img{transform:none}
+.zv.big .zv-stage{align-items:flex-start;justify-content:flex-start}
+.zv.big .zv-stage img{max-width:none;max-height:none;cursor:zoom-out;margin:auto}
+.zv-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.zv-x:hover{background:rgba(255,255,255,.22)}
+.zv-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zv-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:500 12px/1 system-ui,sans-serif;color:rgba(255,255,255,.6);letter-spacing:.04em;pointer-events:none;z-index:2;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.zv,.zv-stage img{transition:none}}
+</style>
+<script id="zv-js">
+(function(){
+  var box=document.createElement('div');box.className='zv';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Image viewer');
+  box.innerHTML='<div class="zv-stage"><img alt=""></div><button class="zv-x" type="button" aria-label="Close image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="zv-hint"></div>';
+  document.body.appendChild(box);
+  var stage=box.querySelector('.zv-stage'),big=box.querySelector('.zv-stage img'),xb=box.querySelector('.zv-x'),hint=box.querySelector('.zv-hint'),last=null,y=0;
+  var touch=matchMedia('(hover:none)').matches;
+  function ok(img){
+    if(img.closest('a,button,.zv,[data-no-zoom]'))return false;
+    var r=img.getBoundingClientRect();return r.width>=140&&r.height>=100;
+  }
+  function open(img){
+    last=img;big.src=img.currentSrc||img.src;big.alt=img.alt||'';box.classList.remove('big');
+    hint.textContent=touch?'Pinch to zoom · tap outside to close':'Click to zoom · Esc to close';
+    y=scrollY;document.documentElement.style.overflow='hidden';box.classList.add('on');xb.focus({preventScroll:true});
+  }
+  function close(){
+    if(!box.classList.contains('on'))return;box.classList.remove('on','big');document.documentElement.style.overflow='';
+    if(last)last.focus&&last.focus({preventScroll:true});
+  }
+  function mark(){document.querySelectorAll('img:not(.zv-able)').forEach(function(i){if(i.closest('.zv'))return;if(ok(i)){i.classList.add('zv-able');if(!i.hasAttribute('tabindex'))i.tabIndex=0;}});}
+  var px=0,py=0,moved=false;
+  document.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY;moved=false;},true);
+  document.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>8)moved=true;},true);
+  document.addEventListener('click',function(e){
+    var img=e.target.closest&&e.target.closest('img');
+    if(!img||box.contains(img)||moved)return;
+    if(!img.classList.contains('zv-able')&&!ok(img))return;
+    e.preventDefault();e.stopPropagation();open(img);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(box.classList.contains('on')){if(e.key==='Escape'){e.preventDefault();close();}return;}
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('zv-able')){e.preventDefault();open(e.target);}
+  });
+  xb.addEventListener('click',close);
+  stage.addEventListener('click',function(e){
+    if(e.target!==big){close();return;}
+    if(touch)return;
+    var fits=big.naturalWidth<=innerWidth&&big.naturalHeight<=innerHeight;if(fits&&!box.classList.contains('big'))return;
+    var rx=(e.offsetX/big.clientWidth),ry=(e.offsetY/big.clientHeight);
+    box.classList.toggle('big');
+    if(box.classList.contains('big')){stage.scrollLeft=rx*big.naturalWidth-innerWidth/2;stage.scrollTop=ry*big.naturalHeight-innerHeight/2;}
+  });
+  if(document.readyState!=='loading')mark();else document.addEventListener('DOMContentLoaded',mark);
+  addEventListener('load',mark);addEventListener('resize',mark);setTimeout(mark,1500);
+})();
+</script>
+<script id="img-warm">
+/* Images load ahead of the scroll: once the page has loaded, every lazy image is fetched in the background
+   (3 at a time), so nothing pops in late. Videos start buffering when they are about 1.5 screens away. */
+(function(){
+  function warm(){
+    var list=[].slice.call(document.querySelectorAll('img[loading="lazy"]')),i=0,busy=0;
+    function next(){
+      while(busy<3&&i<list.length){
+        var im=list[i++]; if(im.complete&&im.naturalWidth)continue;
+        busy++; im.loading='eager';
+        var done=function(){busy--;next();};
+        im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true});
+      }
+    }
+    next();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target;if(v.preload!=='auto'){v.preload='auto';try{v.load();}catch(_){}}io.unobserve(v);}});},{rootMargin:'150% 0px'});
+      document.querySelectorAll('video[preload="metadata"],video[preload="none"]').forEach(function(v){if(v.paused&&!v.currentTime)io.observe(v);});
+    }
+  }
+  if(document.readyState==='complete')setTimeout(warm,200); else addEventListener('load',function(){setTimeout(warm,200);});
+})();
+</script>
+<script id="vid-warm">
+/* This page has six short films (about 2.6 MB in all). Once the page has loaded, fetch each one in the
+   background, nearest to the screen first, one at a time, so a film is already buffered when it comes into view
+   or when its play button is pressed. */
+(function(){
+  function go(){
+    var vids=[].slice.call(document.querySelectorAll('video'));
+    var y=scrollY+innerHeight/2;
+    vids.sort(function(a,b){
+      var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      return Math.abs(ra.top+scrollY-y)-Math.abs(rb.top+scrollY-y);
+    });
+    var i=0;
+    function next(){
+      if(i>=vids.length)return;
+      var v=vids[i++];
+      if(v.readyState>=4){next();return;}
+      var done=false,fin=function(){if(done)return;done=true;clearTimeout(tm);next();};
+      var tm=setTimeout(fin,9000);
+      v.addEventListener('canplaythrough',fin,{once:true});
+      v.addEventListener('error',fin,{once:true});
+      if(v.preload!=='auto'){
+        v.preload='auto';
+        if(v.paused&&!v.currentTime&&v.readyState<3){try{v.load();}catch(e){fin();}}
+      }
+    }
+    next();
+  }
+  if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300);});
+})();
 </script>
 </body>
 </html>

@@ -52,12 +52,10 @@ It's a static site, so any static host works:
 ## Editing
 
 - All styles and scripts live inside each page's `index.html` (in `<style>` and `<script>` tags).
-- Home page links (LinkedIn, Behance, Resume) are in the `LINKS` object near the bottom of `index.html`. `behance` and `resume` are empty for now. Paste a URL there and the card links to it.
+- Home page links (LinkedIn, Behance, Resume) are in the `LINKS` object near the bottom of `index.html`. `behance` is still empty. Paste your Behance URL there and the Old projects card links to it.
 - The 3D journey stacks (companies, heights, colours) are in the `JOURNEY` list inside the module script near the end of `index.html`.
 
 ## Files missing from this download
 
 - `work/kys/img/kys-onboarding.mp4` and `work/kys/img/kys-selfie.mp4` were too large to export. Copy your originals into `work/kys/img/` with those exact names.
-- These files are missing on the live pages too, not just in this download:
-  - `work/design-system/fonts/clash-grotesk.woff2`. The page falls back to another font until you add it.
-  - `work/brand-discovery/video/swag.mp4` and `work/brand-discovery/video/hyperlocal.mp4`, your swag card and hyperlocal videos.
+- `work/design-system/fonts/clash-grotesk.woff2` is missing on the live page too, not just in this download. The page falls back to another font until you add it.

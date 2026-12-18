@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="img/cover.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yukin — Case study · Soumik.N</title>
 <meta name="claude:search" content="A dark, single-column product design case study page for a chatbot platform's Knowledge Base and agent customization redesign. Readers scroll through the client, problem statement, KPIs, research stats, then solution chapters with annotated desktop screenshots, a before and after from user testing, and impact metrics. Portfolio case study, UX case study page, SaaS dashboard redesign.">
@@ -427,6 +428,92 @@ b,strong{font-weight:700;color:var(--t1)}
     tick();
   }
 }
+</script>
+<!-- Tap any image to view it full width -->
+<style id="zv-css">
+img.zv-able{cursor:zoom-in}
+.zv{position:fixed;inset:0;z-index:2147483000;background:rgba(8,8,8,.97);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;overscroll-behavior:contain}
+.zv.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.zv-stage{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.zv-stage img{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;transform:scale(.97);transition:transform .3s cubic-bezier(.16,1,.3,1);user-select:none;-webkit-user-drag:none}
+.zv.on .zv-stage img{transform:none}
+.zv.big .zv-stage{align-items:flex-start;justify-content:flex-start}
+.zv.big .zv-stage img{max-width:none;max-height:none;cursor:zoom-out;margin:auto}
+.zv-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.zv-x:hover{background:rgba(255,255,255,.22)}
+.zv-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zv-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:500 12px/1 system-ui,sans-serif;color:rgba(255,255,255,.6);letter-spacing:.04em;pointer-events:none;z-index:2;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.zv,.zv-stage img{transition:none}}
+</style>
+<script id="zv-js">
+(function(){
+  var box=document.createElement('div');box.className='zv';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Image viewer');
+  box.innerHTML='<div class="zv-stage"><img alt=""></div><button class="zv-x" type="button" aria-label="Close image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="zv-hint"></div>';
+  document.body.appendChild(box);
+  var stage=box.querySelector('.zv-stage'),big=box.querySelector('.zv-stage img'),xb=box.querySelector('.zv-x'),hint=box.querySelector('.zv-hint'),last=null,y=0;
+  var touch=matchMedia('(hover:none)').matches;
+  function ok(img){
+    if(img.closest('a,button,.zv,[data-no-zoom]'))return false;
+    var r=img.getBoundingClientRect();return r.width>=140&&r.height>=100;
+  }
+  function open(img){
+    last=img;big.src=img.currentSrc||img.src;big.alt=img.alt||'';box.classList.remove('big');
+    hint.textContent=touch?'Pinch to zoom · tap outside to close':'Click to zoom · Esc to close';
+    y=scrollY;document.documentElement.style.overflow='hidden';box.classList.add('on');xb.focus({preventScroll:true});
+  }
+  function close(){
+    if(!box.classList.contains('on'))return;box.classList.remove('on','big');document.documentElement.style.overflow='';
+    if(last)last.focus&&last.focus({preventScroll:true});
+  }
+  function mark(){document.querySelectorAll('img:not(.zv-able)').forEach(function(i){if(i.closest('.zv'))return;if(ok(i)){i.classList.add('zv-able');if(!i.hasAttribute('tabindex'))i.tabIndex=0;}});}
+  var px=0,py=0,moved=false;
+  document.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY;moved=false;},true);
+  document.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>8)moved=true;},true);
+  document.addEventListener('click',function(e){
+    var img=e.target.closest&&e.target.closest('img');
+    if(!img||box.contains(img)||moved)return;
+    if(!img.classList.contains('zv-able')&&!ok(img))return;
+    e.preventDefault();e.stopPropagation();open(img);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(box.classList.contains('on')){if(e.key==='Escape'){e.preventDefault();close();}return;}
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('zv-able')){e.preventDefault();open(e.target);}
+  });
+  xb.addEventListener('click',close);
+  stage.addEventListener('click',function(e){
+    if(e.target!==big){close();return;}
+    if(touch)return;
+    var fits=big.naturalWidth<=innerWidth&&big.naturalHeight<=innerHeight;if(fits&&!box.classList.contains('big'))return;
+    var rx=(e.offsetX/big.clientWidth),ry=(e.offsetY/big.clientHeight);
+    box.classList.toggle('big');
+    if(box.classList.contains('big')){stage.scrollLeft=rx*big.naturalWidth-innerWidth/2;stage.scrollTop=ry*big.naturalHeight-innerHeight/2;}
+  });
+  if(document.readyState!=='loading')mark();else document.addEventListener('DOMContentLoaded',mark);
+  addEventListener('load',mark);addEventListener('resize',mark);setTimeout(mark,1500);
+})();
+</script>
+<script id="img-warm">
+/* Images load ahead of the scroll: once the page has loaded, every lazy image is fetched in the background
+   (3 at a time), so nothing pops in late. Videos start buffering when they are about 1.5 screens away. */
+(function(){
+  function warm(){
+    var list=[].slice.call(document.querySelectorAll('img[loading="lazy"]')),i=0,busy=0;
+    function next(){
+      while(busy<3&&i<list.length){
+        var im=list[i++]; if(im.complete&&im.naturalWidth)continue;
+        busy++; im.loading='eager';
+        var done=function(){busy--;next();};
+        im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true});
+      }
+    }
+    next();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target;if(v.preload!=='auto'){v.preload='auto';try{v.load();}catch(_){}}io.unobserve(v);}});},{rootMargin:'150% 0px'});
+      document.querySelectorAll('video[preload="metadata"],video[preload="none"]').forEach(function(v){if(v.paused&&!v.currentTime)io.observe(v);});
+    }
+  }
+  if(document.readyState==='complete')setTimeout(warm,200); else addEventListener('load',function(){setTimeout(warm,200);});
+})();
 </script>
 </body>
 </html>
